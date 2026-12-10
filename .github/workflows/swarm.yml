@@ -2,6 +2,11 @@ name: Verify Docker Swarm
 
 on:
   push:
+    paths-ignore:
+      - "docs/evidence/**"
+      - "docs/*.md"
+      - "docs/*.pdf"
+      - "README.md"
   workflow_dispatch:
     inputs:
       verify_public:

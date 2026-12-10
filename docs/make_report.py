@@ -119,6 +119,7 @@ def main():
     runtime = summary.get("environment", "Pending")
     timestamp = summary.get("timestamp_utc", "pending")
     external = summary.get("verified_public_url") or "Pending verification on a demo host"
+    run_context = read_text(evidence, "run-context.txt")
     args.output.parent.mkdir(parents=True, exist_ok=True)
     doc = SimpleDocTemplate(
         str(args.output), pagesize=A4, rightMargin=50, leftMargin=50, bottomMargin=60, topMargin=49,
@@ -162,8 +163,10 @@ def main():
         Spacer(1, 13),
         heading("Verification scope"),
         paragraph(f"Environment: <b>{escape(runtime)}</b><br/>Capture time: {escape(timestamp)}"
-                  f"<br/>Public HTTPS: {escape(external)}"),
+                  f"<br/>Public HTTPS at test time: {escape(external)}"),
     ])
+    if run_context:
+        story.append(paragraph(escape(run_context)))
     deployment = read_text(evidence, "swarm.txt")
     if deployment:
         section = deployment.split("$ docker stack services incident-tracker\n")[-1].split("\n\n", 1)[0]

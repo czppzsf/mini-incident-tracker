@@ -1,0 +1,7 @@
+$ docker service update --detach=true --force incident-tracker_db
+Old task: vx2775v26kij0vf8zdgphkm8f
+New task: icyfia0ti5nehtm2z3hoipz3a
+Old container: c526953d69c94e881e69984383ee6c11cbb362b1698985cc08ecd82a2b31e6ce
+New container: 69f6608d5ee257e603bef3994ef21797f53fffb3417a26990863b8d762489bb4
+Same node. Volume before and after: incident-tracker_pgdata
+Incident #1 and every field retained. Status: Resolved.

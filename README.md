@@ -78,7 +78,7 @@ Wait for `frontend 1/1`, `api 2/2` and `db 1/1`. Open **http://localhost:8080** 
 
 ## Public demo access
 
-**Current public application URL:** Pending verification on a demo host.
+**Current public application URL:** Pending verification on a demo host. The five acceptance tests passed in [GitHub Actions verification run 48608806296](https://github.com/czppzsf/mini-incident-tracker/actions/runs/48608806296), including public HTTPS. The runner closed its temporary tunnel after testing.
 
 With the stack running, use a second terminal and start the tunnel:
 
@@ -93,7 +93,7 @@ On Windows, `.\scripts\Start-Tunnel.ps1` checks the web origin and runs the same
 If an approved Windows or Linux host is unavailable, the repository contains a GitHub Codespaces configuration for a one-node Swarm. This route requires available free personal Codespaces quota and permission to forward a public port. Launch it shortly before the demo so the environment stays active. Check Docker and Swarm compatibility on the actual Codespace before depending on it.
 
 1. In GitHub, open this repository, select **Code → Codespaces → Create codespace on main**, and wait for the browser editor and its terminal.
-2. Run `docker info` and then `bash scripts/deploy-local-registry.sh`. The latter publishes both application images to a loopback registry accessible by the Swarm node. The registry port is available only inside the demo environment. Check `docker stack services incident-tracker`.
+2. The Codespace runs the deploy script during creation. Check `docker info` and `docker stack services incident-tracker`. If deployment needs to be repeated, run `bash scripts/deploy-local-registry.sh --advertise-addr eth0`. It publishes both application images to a loopback registry accessible by the Swarm node. The registry port is available only inside the demo environment. Check `docker stack services incident-tracker`.
 3. In the **Ports** tab, forward port **8080** if needed, select **Port Visibility → Public** and copy its forwarded HTTPS address. Do this for port 8080 only. Run the evidence suite and open the URL from a browser using a second network. If public forwarding or Swarm is unavailable, use an approved host and the Quick Tunnel procedure.
 4. After the demo, remove public visibility and stop the Codespace. A stopped Codespace cannot serve the public link.
 

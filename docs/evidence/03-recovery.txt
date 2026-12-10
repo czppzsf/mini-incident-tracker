@@ -1,0 +1,6 @@
+$ docker stop bb35039714695abaf6e60abc57f2d9d82d941bcb9fce7efc40c4bb392b32679c
+Replica slot: incident-tracker_api.1
+Old task: wl3hdr29ebx3ahd7ffilnhnzb
+Replacement task: lciik0x0elu7naibedx7fphw8
+Replacement container: 88f3e8a9016784df9949a65002fcdaa9805dc6cc116b45da7ccbed68cd094201
+API replicas: 3/3
