@@ -138,7 +138,7 @@ The runner records node/service/task output, form creation/read-back/status chan
 | `PATCH /api/incidents/{id}` | Accept `status` and return the updated record |
 | `GET /health` | Verify database access on the API container's internal port |
 
-See [Live demo](docs/DEMO.md) for the speaking script and [Assessment mapping](docs/ASSESSMENT.md) for the six grading categories.
+See the [project report](docs/Mini_Incident_Tracker_Report.pdf), [live demo](docs/DEMO.md), and [assessment mapping](docs/ASSESSMENT.md).
 
 ## Known limitations
 
