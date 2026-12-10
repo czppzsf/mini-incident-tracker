@@ -1,6 +1,6 @@
 # Submission links
 
-Git repository URL — Pending authenticated publication.
+Git repository URL — https://github.com/czppzsf/mini-incident-tracker
 
 Public application URL — Pending verification on a demo host.
 
