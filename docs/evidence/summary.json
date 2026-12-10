@@ -1,7 +1,7 @@
 {
-  "timestamp_utc": "2026-12-10T17:50:45.415340+00:00",
+  "timestamp_utc": "2026-12-10T22:06:27.906986+00:00",
   "environment": "Docker Swarm",
-  "verified_public_url": "https://spray-means-hit-ministries.trycloudflare.com",
+  "verified_public_url": "https://bar-lived-mattress-gear.trycloudflare.com",
   "tests": {
     "01-functional": "PASS",
     "02-scaling": "PASS",

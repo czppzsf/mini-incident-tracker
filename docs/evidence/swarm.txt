@@ -1,16 +1,16 @@
 $ docker node ls
-ID                            HOSTNAME        STATUS    AVAILABILITY   MANAGER STATUS   ENGINE VERSION
-whnpp81kqxx3nzlzuh9cfidqj *   node-1   Ready     Active         Leader           28.0.4
+ID                            HOSTNAME         STATUS    AVAILABILITY   MANAGER STATUS   ENGINE VERSION
+mk1sls3w76scmpbno66imo74h *   node-1   Ready     Active         Leader           29.10.1
 
 $ docker stack services incident-tracker
-ID             NAME                        MODE         REPLICAS   IMAGE                                    PORTS
-fithq6841ybf   incident-tracker_api        replicated   2/2        127.0.0.1:5000/incident-api:1.0.0
-odc44djhmsml   incident-tracker_db         replicated   1/1        postgres:17.9-bookworm
-ju0rs8k3n0aq   incident-tracker_frontend   replicated   1/1        127.0.0.1:5000/incident-frontend:1.0.0   *:8080->80/tcp
+ID             NAME                        MODE         REPLICAS   IMAGE                             PORTS
+bgyqr8pgmt21   incident-tracker_api        replicated   2/2        czppzsf/incident-api:1.0.0        
+okc83npapx3s   incident-tracker_db         replicated   1/1        postgres:17.9-bookworm            
+470pfm05kz6s   incident-tracker_frontend   replicated   1/1        czppzsf/incident-frontend:1.0.0   *:8080->80/tcp
 
 $ docker stack ps incident-tracker
-ID             NAME                          IMAGE                                    NODE            DESIRED STATE   CURRENT STATE            ERROR     PORTS
-wl3hdr29ebx3   incident-tracker_api.1        127.0.0.1:5000/incident-api:1.0.0        node-1   Running         Running 4 seconds ago
-m1pdm0l89nlq   incident-tracker_api.2        127.0.0.1:5000/incident-api:1.0.0        node-1   Running         Running 4 seconds ago
-vx2775v26kij   incident-tracker_db.1         postgres:17.9-bookworm                   node-1   Running         Running 9 seconds ago
-7qd7gk7c6kvu   incident-tracker_frontend.1   127.0.0.1:5000/incident-frontend:1.0.0   node-1   Running         Running 14 seconds ago
+ID             NAME                          IMAGE                             NODE             DESIRED STATE   CURRENT STATE            ERROR     PORTS
+pyfdr4w1kpsj   incident-tracker_api.1        czppzsf/incident-api:1.0.0        node-1   Running         Running 18 minutes ago             
+6hhp46rnrvlf   incident-tracker_api.2        czppzsf/incident-api:1.0.0        node-1   Running         Running 18 minutes ago             
+znrm86w3fl3y   incident-tracker_db.1         postgres:17.9-bookworm            node-1   Running         Running 19 minutes ago             
+p3qqmoruozqx   incident-tracker_frontend.1   czppzsf/incident-frontend:1.0.0   node-1   Running         Running 19 minutes ago

@@ -1,6 +1,6 @@
-$ docker stop bb35039714695abaf6e60abc57f2d9d82d941bcb9fce7efc40c4bb392b32679c
+$ docker stop f0ccbc4d00bfc229c8772c367c4873e29a249ededbd836f750ece0b863f5fb8c
 Replica slot: incident-tracker_api.1
-Old task: wl3hdr29ebx3ahd7ffilnhnzb
-Replacement task: lciik0x0elu7naibedx7fphw8
-Replacement container: 88f3e8a9016784df9949a65002fcdaa9805dc6cc116b45da7ccbed68cd094201
+Old task: pyfdr4w1kpsjl0eb0bluwudao
+Replacement task: ajw1jd7lq5z7hn8olskgsrd9g
+Replacement container: 9aba17560d99584d914c8a6a7d0b131cce6865deccc6fdb8d1ce7817bc3288b8
 API replicas: 3/3

@@ -1,4 +1,4 @@
-Chromium network: GitHub Actions browser via public HTTPS
-URL: https://spray-means-hit-ministries.trycloudflare.com/
+Chromium network: Host browser via public HTTPS
+URL: https://bar-lived-mattress-gear.trycloudflare.com/
 Page: HTTP 200
 Incidents API: HTTP 200
