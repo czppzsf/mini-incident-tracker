@@ -1,0 +1,40 @@
+name: Verify Docker Swarm
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      IMAGE_TAG: "1.0.0"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install browser and report dependencies
+        run: |
+          python -m pip install -r tests/requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Start registry and deploy to Swarm
+        run: |
+          bash scripts/deploy-local-registry.sh --advertise-addr "$(hostname -I | awk '{print $1}')"
+      - name: Test the running stack
+        run: python tests/verify.py --output test-runs/latest
+      - name: Generate the report
+        if: always()
+        run: python docs/make_report.py --evidence test-runs/latest --output test-runs/Mini_Incident_Tracker_Report.pdf
+      - name: Save evidence and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: swarm-evidence
+          path: |
+            test-runs/latest
+            test-runs/Mini_Incident_Tracker_Report.pdf

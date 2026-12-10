@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mini Incident Tracker</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12"/><path d="M8 21h7l3-7 5 13 3-6h6"/></svg>
+      <h1>Mini Incident Tracker</h1>
+    </header>
+    <div class="workspace">
+      <section class="panel create" aria-labelledby="create-heading">
+        <h2 id="create-heading">New incident</h2>
+        <form id="incident-form">
+          <label for="title">Title</label>
+          <input id="title" name="title" maxlength="120" required placeholder="e.g. Dashboard reports delayed">
+          <label for="description">Description</label>
+          <textarea id="description" name="description" maxlength="2000" rows="4" required placeholder="Describe what happened"></textarea>
+          <label for="severity">Severity</label>
+          <select id="severity" name="severity">
+            <option>Low</option><option selected>Medium</option><option>High</option><option>Critical</option>
+          </select>
+          <button type="submit">Create incident</button>
+        </form>
+        <p id="form-message" role="status" hidden></p>
+      </section>
+      <section class="panel queue" aria-labelledby="queue-heading">
+        <div class="queue-header">
+          <h2 id="queue-heading">Incidents <span id="incident-count" class="count" hidden></span></h2>
+          <button type="button" class="secondary" id="refresh">Refresh</button>
+        </div>
+        <p role="status" id="queue-message">Loading incidents…</p>
+        <ul id="incident-list" class="incident-list"></ul>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
