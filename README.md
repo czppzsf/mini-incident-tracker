@@ -118,7 +118,7 @@ python tests/verify.py --public-url 'https://YOUR-ACTUAL-TUNNEL.trycloudflare.co
 python docs/make_report.py --evidence test-runs/latest --output test-runs/Mini_Incident_Tracker_Report.pdf
 ```
 
-The runner records node/service/task output, form creation/read-back/status changes in Chromium, scaling, replacement task IDs, database container/volume evidence, and public HTTPS checks. It replaces node hostnames with aliases. Browser screenshots are restricted to the synthetic incident or app heading. See [Evidence](docs/evidence/) for any captured project results. The GitHub Actions workflow can independently run tests 1–4 with a disposable Linux Swarm and loopback registry and upload an evidence artifact. The workflow runner terminates after the job.
+The runner records node/service/task output, form creation/read-back/status changes in Chromium, scaling, replacement task IDs, database container/volume evidence, and public HTTPS checks. It replaces node hostnames with aliases. Browser screenshots are restricted to the synthetic incident or app heading. See [Evidence](docs/evidence/) for any captured project results. The GitHub Actions workflow can independently run tests 1–4 with a disposable Linux Swarm and loopback registry and upload an evidence artifact. Manually dispatch the workflow with `verify_public` enabled to test an HTTPS tunnel during the job. The runner closes that tunnel at the end. Use the resulting artifact as test evidence and the demo host URL for the submission.
 
 | Test | Acceptance criterion |
 | --- | --- |

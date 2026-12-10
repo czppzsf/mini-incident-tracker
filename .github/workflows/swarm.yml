@@ -3,6 +3,11 @@ name: Verify Docker Swarm
 on:
   push:
   workflow_dispatch:
+    inputs:
+      verify_public:
+        type: boolean
+        description: Test a temporary public HTTPS link and close it after verification
+        default: false
 
 permissions:
   contents: read
@@ -26,7 +31,34 @@ jobs:
         run: |
           bash scripts/deploy-local-registry.sh --advertise-addr "$(hostname -I | awk '{print $1}')"
       - name: Test the running stack
-        run: python tests/verify.py --output test-runs/latest
+        env:
+          VERIFY_PUBLIC: ${{ inputs.verify_public }}
+        run: |
+          if [[ "$VERIFY_PUBLIC" != true ]]; then
+            python tests/verify.py --output test-runs/latest
+            exit
+          fi
+          mkdir -p test-runs
+          curl -fsSL --retry 2 -o test-runs/cloudflared \
+            https://github.com/cloudflare/cloudflared/releases/download/2026.12.0/cloudflared-linux-amd64
+          echo '55a73f40dfac9bee4a3bde83d8e8ff9364ba35816c4921adca949dc4fb9ba3ef  test-runs/cloudflared' | sha256sum -c
+          chmod +x test-runs/cloudflared
+          test-runs/cloudflared tunnel --url http://127.0.0.1:8080 --protocol http2 \
+            >test-runs/cloudflared.log 2>&1 &
+          tunnel_pid=$!
+          trap 'kill "$tunnel_pid" 2>/dev/null || true' EXIT
+          url=''
+          for attempt in {1..45}; do
+            url=$(grep -m1 -oE 'https://[a-z0-9-]+[.]trycloudflare[.]com' test-runs/cloudflared.log || true)
+            if [[ -n "$url" ]] && curl -fsS --max-time 5 "$url/api/incidents" >/dev/null; then break; fi
+            sleep 2
+          done
+          if [[ -z "$url" ]]; then
+            python tests/verify.py --output test-runs/latest
+            echo 'Cloudflare issued no public test URL.' >&2
+            exit 1
+          fi
+          python tests/verify.py --public-url "$url" --network-label 'GitHub Actions browser via public HTTPS'
       - name: Generate the report
         if: always()
         run: python docs/make_report.py --evidence test-runs/latest --output test-runs/Mini_Incident_Tracker_Report.pdf
