@@ -78,7 +78,7 @@ Wait for `frontend 1/1`, `api 2/2` and `db 1/1`. Open **http://localhost:8080** 
 
 ## Public demo access
 
-**Current public application URL:** https://bar-lived-mattress-gear.trycloudflare.com The five acceptance tests passed in [GitHub Actions verification run 48608806296](https://github.com/czppzsf/mini-incident-tracker/actions/runs/48608806296), including public HTTPS. The runner closed its temporary tunnel after testing.
+**Current public application URL:** https://bar-lived-mattress-gear.trycloudflare.com. All five acceptance tests passed on this demo host (Windows 11, Docker Desktop with the WSL 2 engine, single-node Swarm), including public HTTPS through this URL. See the [test summary](docs/evidence/summary.json) and the [project report](docs/Mini_Incident_Tracker_Report.pdf). An earlier independent run also passed in [GitHub Actions verification run 48608806296](https://github.com/czppzsf/mini-incident-tracker/actions/runs/48608806296).
 
 With the stack running, use a second terminal and start the tunnel:
 
